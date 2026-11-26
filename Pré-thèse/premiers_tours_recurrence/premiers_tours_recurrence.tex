@@ -1,0 +1,347 @@
+\documentclass[]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[backend=biber]{biblatex}
+
+
+\newcommand{\Pim}{\Pi^{-}}               % \Pi^-
+\newcommand{\Gs}{\Gamma^{*}}             % \Gamma^*
+\newcommand{\dG}{\mathrm{d}\Gamma^{*}}   % d\Gamma^*
+
+\newcommand{\mn}{\mathbf{n}}
+\newcommand{\mm}{\mathbf{m}}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\z}[1]{\mathbf{z}_{#1}}
+
+\newcommand{\gdb}[1]{\begingroup\color{red}GDB:\ #1\endgroup}
+\newcommand{\lz}[1]{\begingroup\color{blue}LZ:\ #1\endgroup}
+
+
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Récurrence des estimées uniformes\\sur les premiers multi-indices}
+\author{}
+\date{23 novembre 2026}
+\addbibresource{/Users/gdeboisgrollier/Documents/ENS 2025-2026/Stage LPSM Zambotti/GitRepo/Pré-thèse/mabibliozotero.bib}
+
+\begin{document}
+
+\maketitle
+
+\noindent Les numéros entre parenthèses, par exemple (192), renvoient aux équations de l'article de Broux, Otto et Tempelmayr \cite{BOT25}.
+
+
+%===========================================================
+\section{Les premiers niveaux de $|\beta|_\prec$}
+
+On range les multi-indices $\beta$ avec $[\beta]\ge0$, ceux sur lesquels se fait la récurrence, selon $|\beta|_\prec$. 
+Les indices $\beta$ avec $[\beta]=-1$ sont purement polynomiaux et les hypothèses de récurrence sont donc directement vérifiées.
+
+\subsection*{Notations}
+
+On écrit $\beta=k\delta_3+\sum_\mn\beta(\mn)\delta_\mn$.
+On pose
+\begin{itemize}
+  \item $k=\beta(3)$ : le nombre de $\delta_3$ ;
+  \item $r=[\beta]=2k-\sum_{\mn}\beta(\mn)\ge0$ : l'homogénéité de bruit moins un;
+  \item $W=\sum_{\mn}|\mn|\,\beta(\mn)$ : le poids total des décorations, avec $|\mn|=2n_0+n_1+\dots+n_d$.
+\end{itemize}
+Comme $\sum_{\mn}\beta(\mn)=2k-r$, la formule (179) s'écrit
+\[
+  |\beta|_\prec=(2+s)(1+r)+2k+W .
+\]
+Par exemple $|\delta_3+2\delta_0|_\prec=4+s$ ($k=1$, $r=0$, $W=0$) et $|\delta_3|_\prec=8+3s$ ($k=1$, $r=2$, $W=0$).
+
+\subsection*{Enumération des mutli-indices dans l'ordre de récurrence}
+
+On n'écrit pas tous les multi-indices un par un, on les range par étiquette $(k,r,W)$ et on compte.
+\begin{enumerate}
+  \item \textbf{Étiquettes.} On parcourt les triplets $(k,r,W)$ avec $0\le r\le 2k$. Chacun fixe le nombre $m=2k-r$ de décorations et la valeur $(2+s)(1+r)+2k+W$.
+  \item \textbf{Comptage.} Un multi-indice d'étiquette $(k,r,W)$ est le choix de $m$ indices $\mn$ (avec répétitions autorisées) dont les poids $|\mn|$ somment à $W$. 
+        Il y a $p(w)$ indices de poids $w$, avec $p(w)=\sum_{n_0}^{\lfloor w/2 \rfloor}\binom{w-2n_0+d-1}{d-1}$ (stars and bars) : pour $d=4$, $p(0), p(1), p(2), p(3) = 1,4,11,24$ ; pour $d=3$, $p(0), p(1), p(2), p(3) =1,3,7,13$. 
+  \item \textbf{Regroupement et tri.} Chaque valeur s'écrit $a+b\,s$ avec $b=1+r$. 
+    On additionne les nombres de multi-indices ayant la même valeur, puis on trie pour des valeurs de $s$ dans l'intervalle voulu.
+\end{enumerate}
+Pour les 8 premiers niveaux, le plafond est $8+s$ (ou $8+3s$). Il suffit alors de prendre $k\le3$ et $W\le4$, car pour $r=0$ la condition $2+s+2k+W\le8+s$ donne $W\le6-2k$. Les représentants des tableaux ci-dessous sont déduits à la main des étiquettes ; le programme ne donne que les nombres.
+
+\subsection*{Cas $d=4$, $s\in(0,1)$}
+
+L'ordre est le même sur tout l'intervalle.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\footnotesize
+\begin{tabular}{clp{5.4cm}p{2.3cm}r}
+\toprule
+\# & $|\beta|_\prec$ & représentants & $(k,r,W)$ & nombre \\
+\midrule
+1 & $2+s$   & $0$ & $(0,0,0)$ & 1 \\
+2 & $4+s$   & $\delta_3+2\delta_0$ & $(1,0,0)$ & 1 \\
+3 & $5+s$   & $\delta_3+\delta_0+\delta_{e_i}$ & $(1,0,1)$ & 4 \\
+4 & $6+s$   & $\delta_3+\delta_0+\delta_{\mn}$ ($|\mn|=2$), $\delta_3+\delta_{e_i}+\delta_{e_j}$, $2\delta_3+4\delta_0$ & $(1,0,2)$, $(2,0,0)$ & 22 \\
+5 & $6+2s$  & $\delta_3+\delta_0$ & $(1,1,0)$ & 1 \\
+6 & $7+s$   & $\delta_3$ + deux décorations de poids total 3 ; $2\delta_3+3\delta_0+\delta_{e_i}$ & $(1,0,3)$, $(2,0,1)$ & 72 \\
+7 & $7+2s$  & $\delta_3+\delta_{e_i}$ & $(1,1,1)$ & 4 \\
+8 & $8+s$   & $\delta_3$ + deux décorations de poids total 4 ; $2\delta_3+2\delta_0$ + poids 2 ; $3\delta_3+6\delta_0$ & $(1,0,4)$, $(2,0,2)$, $(3,0,0)$ & 230 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Les seuils sont $s=0$ (échange de $6+s$ et $6+2s$, de $7+s$ et $7+2s$) et $s=1$ (échange de $6+2s$ et $7+s$, de $7+2s$ et $8+s$). L'intervalle $(0,1)$ est donc exactement celui où cet ordre est stable.
+
+\subsection*{Cas $d=3$, $s\in(-\tfrac12,\tfrac12)$}
+
+Ici l'ordre dépend du signe de $s$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\footnotesize
+\begin{tabular}{lp{4.4cm}rcc}
+\toprule
+$|\beta|_\prec$ & représentants & nombre & rang ($s>0$) & rang ($s<0$) \\
+\midrule
+$2+s$   & $0$ & 1 & 1 & 1 \\
+$4+s$   & $\delta_3+2\delta_0$ & 1 & 2 & 2 \\
+$5+s$   & $\delta_3+\delta_0+\delta_{e_i}$ & 3 & 3 & 3 \\
+$6+s$   & $\delta_3+\delta_0+\delta_{\mn}$ ($|\mn|=2$), $\delta_3+\delta_{e_i}+\delta_{e_j}$, $2\delta_3+4\delta_0$ & 14 & 4 & 5 \\
+$6+2s$  & $\delta_3+\delta_0$ & 1 & 5 & 4 \\
+$7+s$   & $\delta_3$ + deux décorations de poids total 3 ; $2\delta_3+3\delta_0+\delta_{e_i}$ & 37 & 6 & 7 \\
+$7+2s$  & $\delta_3+\delta_{e_i}$ & 3 & 7 & 6 \\
+$8+s$   & $\delta_3$ + deux décorations de poids 4 ; $2\delta_3+2\delta_0$ + poids 2 ; $3\delta_3+6\delta_0$ & 103 & 8 & $>8$ \\
+$8+3s$  & $\delta_3$ & 1 & $>8$ & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Pour $d=3$, l'hypothèse (139) s'écrit $3\alpha+D/2=3s+1>0$, soit $s>-\tfrac13$. Le cas $s<0$ est donc à lire pour $s\in(-\tfrac13,0)$ et non jusqu'à $-\tfrac12$.
+
+%==========================================================
+\section{Ordre logique}
+
+La preuve de (140), (141) et (142) tourne en trois tours, un par famille d'objets. 
+Chaque tour répète les mêmes quatre arguments : argument algébrique, reconstruction, intégration, argument à trois points.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{cp{8.2cm}l}
+\toprule
+Tour & Objets & Estimées \\
+\midrule
+1 & $U_\beta \coloneq (\delta\Pi-\dG_x\Pi_x)_\beta$,\quad
+    $F_\beta \coloneq (\delta\Pim-\dG_x\Pim_x)_\beta$,\quad
+    $S \coloneq \dG_{x+y}-\dG_x\Gs_{x,x+y}$
+  & (192), (194), (195), (203), (210) \\
+2 & $\delta\Pi_\beta$, $\delta\Pim_\beta$, $(\dG)^\gamma_\beta$
+  & (209), (214), (215), (216) \\
+3 & $\Pi_\beta$, $\Pim_\beta$, $(\Gs)^\gamma_\beta$
+  & (140), (141), (142) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Une étape de récurrence en $\beta$ se déroule en six temps.
+\begin{enumerate}
+  \item Argument algébrique : (195) pour $\gamma$ non pp (tour 1), (209) pour $\gamma$ non pp (tour 2) et (142) pour $\gamma$ non pp (tour 3), à partir des multi-indices plus petits.
+  \item Reconstruction du tour 1 : (203), puis (194).
+  \item Reconstruction du tour 2 : (194) et (209) donnent (217), puis (214).
+  \item Tour 3 : (141), par gap spectral avec (214) et l'espérance si $|\beta|<2$, sinon par reconstruction.
+  \item Intégrations : (140) à partir de (141), (215) à partir de (214), (192) par 3.8.
+  \item Arguments à trois points : (142) pour $\gamma$ pp, puis (216) et (210).
+\end{enumerate}
+
+
+%==========================================================
+\section{Cas de base $\beta=0$}
+
+
+Pour $\beta=0$, tout vient de la régularité $\dot H^{s+2}$ de $\delta\Pi_0$, plus précisemment, on a les deux faits suivant :
+\begin{itemize}
+  \item \textbf{Coefficients de $\dG_x$ en $\beta=0$.} Par (173), $(\dG_x)^\gamma_0=0$ sauf si $\gamma=\delta_{\mn}$ avec $|\mn|<2+s$. Par (84), $\Pi_{x\delta_{\mn}}=(\cdot-x)^{\mn}$, donc
+  \[
+    (\dG_x\Pi_x)_0=\sum_{|\mn|<2+s}(\dG_x)^{\delta_{\mn}}_0\,(\cdot-x)^{\mn}.
+  \]
+  Comme $\partial^{\mn}(\cdot-x)^{\mm{}}(x)=\mn!\,\delta^{\mm{}}_{\mn}$, la condition (164) en $\beta=0$ donne
+  \[
+    (\dG_x)^{\delta_{\mn}}_0=\frac{1}{\mn!}\,\partial^{\mn}\delta\Pi_0(x)\qquad\text{pour }|\mn|<2+s .
+  \]
+  \item \textbf{Régularité de $\delta\Pi_0$.} On a $L\delta\Pi_0=\delta\xi_\rho$ avec $\delta\xi\in\dot H^{s}$, par (150). Donc
+  \[
+    \delta\Pi_0\in\dot H^{2+s},\qquad \norm{\delta\Pi_0}_{\dot H^{2+s}}\lesssim\norm{\delta\xi}_{\dot H^{s}} .
+  \]
+\end{itemize}
+
+\subsection*{Tour 1}
+A partir de cela, on montre les estimées (195), (203),(193), (192), (209) et (210).
+(195) est vide, car $(S_x)_0^{\gamma}$ pour $\gamma \neq \text{pp}$, idem pour (209), et (203).
+$F_0 = \delta \xi_\rho \in \dot{H}^{s}$ donc (193) est évidente.
+
+Montrons (192):
+
+On voit que $\sum_{|\mn|<2+s}(\dG_x)^{\delta_{\mn}}_0\,y^{\mn}$ est le polynôme de Taylor de $\delta\Pi_0$ en $x$, d'ordre (parabolique) $<2+s$, évalué en $x+y$. La différence
+\[
+  \delta\Pi_0(x+y)-\sum_{|\mn|<2+s}(\dG_x)^{\delta_{\mn}}_0\,y^{\mn}
+\]
+est donc le reste de Taylor de $\delta\Pi_0$ entre $x$ et $x+y$. Sa norme $L^2$ en $x$ définit, après passage au sup en $y$ pondéré par $\abs{y}^{-(2+s)}$, la semi-norme de Besov $\dot B^{2+s}_{2,\infty}$. Celle-ci est dominée par la norme $\dot H^{2+s}=\dot B^{2+s}_{2,2}$, ce qui se voit par transformation de Fourier. On obtient
+\[
+  \Big(\int\dd x\,\Big|\delta\Pi_0(x+y)-\sum_{|\mn|<2+s}(\dG_x)^{\delta_{\mn}}_0\,y^{\mn}\Big|^2\Big)^{\frac12}
+  \lesssim\abs{y}^{2+s}\norm{\delta\Pi_0}_{\dot H^{2+s}}
+  \lesssim\abs{y}^{2+s}\norm{\delta\xi}_{\dot H^{s}} .
+\]
+
+On note
+\[
+  f_y(x) \coloneq \delta\Pi_0(x+y)-\sum_{|\mn|<2+s}(\dG_x)^{\delta_{\mn}}_0\,y^{\mn},
+\]
+qui est une variable aléatoire pour chaque $(x,y)$, puisque $\delta\xi$ est aléatoire. L'estimée précédente est déterministe : elle vaut réalisation par réalisation, soit
+\[
+  \norm{f_y}_{L^2_x}\lesssim\abs{y}^{2+s}\norm{\delta\xi}_{\dot H^{s}}\qquad\text{presque sûrement.}
+\]
+On veut échanger la norme $L^2$ en $x$ et la norme $L^q$ en probabilité. Comme $q\le2$, l'inégalité de Minkowski intégrale, appliquée à l'exposant $2/q\ge1$, donne
+\[
+  \Big(\int\dd x\,\mathbb{E}^{\frac2q}\abs{f_y(x)}^q\Big)^{\frac12}
+  =\Big\|\,\mathbb{E}\abs{f_y}^q\,\Big\|_{L^{2/q}_x}^{\frac1q}
+  \le\Big(\mathbb{E}\,\norm{\abs{f_y}^q}_{L^{2/q}_x}\Big)^{\frac1q}
+  =\mathbb{E}^{\frac1q}\norm{f_y}_{L^2_x}^q .
+\]
+On injecte la borne presque sûre. Comme $q<p^*$, l'inégalité de Jensen permet ensuite de passer à la normalisation (188) :
+\[
+  \mathbb{E}^{\frac1q}\norm{f_y}_{L^2_x}^q
+  \lesssim\abs{y}^{2+s}\,\mathbb{E}^{\frac1q}\norm{\delta\xi}_{\dot H^{s}}^q
+  \le\abs{y}^{2+s}\,\mathbb{E}^{\frac1{p^*}}\norm{\delta\xi}_{\dot H^{s}}^{p^*}
+  \le\abs{y}^{2+s}.
+\]
+C'est (190) :
+\[
+  \Big(\int\dd x\,\mathbb{E}^{\frac2q}\Big|\delta\Pi_0(x+y)-\sum_{|\mn|<2+s}(\dG_x)^{\delta_{\mn}}_0\,y^{\mn}\Big|^q\Big)^{\frac12}\lesssim\abs{y}^{2+s}.
+\]
+
+On mollifie à l'échelle $r$ et on évalue au point de base $x$. Le changement de variable $z=x+y$ donne
+\[
+  (\delta\Pi-\dG_x\Pi_x)_{0r}(x)=\int\dd y\,\psi_r(-y)\,f_y(x).
+\]
+
+\textbf{Inégalité triangulaire.} L'application $F\mapsto(\int\dd x\,\mathbb{E}^{2/q}\abs{F(x)}^q)^{1/2}$ est une norme, celle de $L^2_x(L^q_\omega)$. L'inégalité triangulaire sous forme intégrale (Minkowski) et (190) donnent
+\[
+  \Big(\int\dd x\,\mathbb{E}^{\frac2q}\abs{(\delta\Pi-\dG_x\Pi_x)_{0r}(x)}^q\Big)^{\frac12}
+  \le\int\dd y\,\abs{\psi_r(-y)}\Big(\int\dd x\,\mathbb{E}^{\frac2q}\abs{f_y(x)}^q\Big)^{\frac12}
+  \lesssim\int\dd y\,\abs{\psi_r(-y)}\,\abs{y}^{2+s}.
+\]
+Ce qui donne :
+\[
+  \Big(\int\dd x\,\mathbb{E}^{\frac2q}\abs{(\delta\Pi-\dG_x\Pi_x)_{0r}(x)}^q\Big)^{\frac12}\lesssim r^{2+s}=r^{\alpha+\frac D2}.
+\]
+
+puis, 
+\[
+  \Big(\int_{B_R} \dd x\,\mathbb{E}^{\frac2q}\abs{(\delta\Pi-\dG_x\Pi_x)_{0r}(x)}^q\Big)^{\frac12}\lesssim r^{\alpha+\frac D2}(r+R)^{\abs{0} - \alpha}, \quad (\abs{0}=\alpha).
+\]
+Donc on a bien (192).
+
+Pour (210), calculons :
+\begin{align*}
+  (S_x)_0^{\delta_\mn} &= (\dG_{x+y})_0^{\delta_\mn} - \sum_{\abs{\mm}<2+s} (\dG_x)_0^{\delta_\mm} (\Gs_{xx+y})_{\delta_\mm}^{\delta_\mn} \\
+  &= \frac{1}{\mn!}\,\partial^{\mn}\delta\Pi_0(x+y) - \sum_{\abs{\mm}<2+s} \frac{1}{\mm!}\,\partial^{\mm}\delta\Pi_0(x) \binom{\mm}{\mn} y^{\mm - \mn}, \\
+  &= \frac{1}{\mn!}\,\partial^{\mn} \delta\Pi_0(x+y) - \sum_{\abs{\mm}<2+s} \frac{1}{\mn ! (\mm - \mn)!}\,\partial^{\mm}\delta\Pi_0(x) \binom{\mm}{\mn} y^{\mm - \mn}.
+\end{align*}
+En posant $\mathbf{k}=\mm - \mn$, on obtient 
+$$
+(S_x)_0^{\delta_\mn} = \frac{1}{\mn!}(\partial^{\mn}\delta\Pi_0(x+y) - \sum_{\abs{\mathbf{k}}<2+s - \abs{\mn}} \,\frac{1}{\mathbf{k} !}\partial^{\mn + \mathbf{k}} \delta\Pi_0(x) y^{\mathbf{k}}).\\
+$$
+C'est le reste de Taylor de $\partial^{\mn}\delta\Pi_0$ entre $x$ et $x+y$ à l'ordre $2+s - \abs{\mn}$.
+La régularité $2+s$ de $\delta \Pi_0$ nous donne donc directement l'estimée (195) car $\abs{\beta} - \abs{\gamma}+\abs{\gamma}_p - \alpha = 0$ dans ce cas, et $\alpha + \frac D2 = s+2$ pour rappel.
+
+\subsection*{Tour 2}
+\begin{itemize}
+  \item (209) est vide car le membre de gauche est nul pour $\gamma \neq \text{pp}$. 
+  \item (214) est évidente car $\delta \Pi^-_0 = \delta \xi_\rho$.
+  \item (215) est vérifiée car $\delta \Pi_0 \in \dot{H}^{2+s}$.
+  \item (216) est également claire avec ce qu'on a dit précédemment.
+\end{itemize}
+
+\subsection*{Tour 3} 
+\begin{itemize}
+  \item Pour $\Pim_0=\xi_\rho$, (141) donne $r^{\alpha-2}$, par (15) et (138). 
+  \item Pour $\Pi_0=L^{-1}\xi_\rho$, (140) donne $r^{\alpha}$. 
+  \item Enfin $(\Gs)^\gamma_0=\delta^\gamma_0$, par (108).
+\end{itemize}
+
+
+
+%==========================================================
+\section{$\abs{\beta}_\prec = 4+s$}
+
+Le cas $\delta_3$ est celui où l'hypothèse (139) intervient : $2\alpha+(\alpha+D/2)>0$.
+
+\subsection*{Indice $\delta_3+2\delta_0$}
+Posons $\beta = \delta_3 + 2\delta_0$.
+
+
+\paragraph{Calcul de $(\mathrm{d}\Gamma^*_x)^{\gamma}_{\beta}$ pour $\beta=\delta_3+2\delta_0$ et $\gamma$ de la forme~(57).}
+Écrivons $\mathbf{z}^\gamma=\z{3}\,\z{\mn_1}\z{\mn_2}\z{\mn_3}$, de sorte que
+$(\mathrm{d}\Gamma^*_x)^\gamma_\beta$ est le coefficient de $\mathbf{z}^\beta$ dans $\mathrm{d}\Gamma^*_x \mathbf{z}^\gamma$.
+Comme $\mathrm{d}\Gamma^*_x$ est une dérivation tordue (165)--(166), avec
+$\mathrm{d}\Gamma^*_x \z{3}=0$ et $\Gamma^*_x \z{3}=\z{3}$, on obtient trois termes :
+\[
+  \mathrm{d}\Gamma^*_x \mathbf{z}^\gamma
+  = \z{3}\sum_{j=1}^{3}\,(\mathrm{d}\Gamma^*_x \z{\mn_j})\prod_{i\neq j}(\Gamma^*_x \z{\mn_i}).
+\]
+Pour $\beta=\delta_3+2\delta_0$, on cherche le coefficient de $\z{3}\z{0}^2$. Seuls les
+monômes $1$, $\z{0}$, $\z{0}^2$ des facteurs peuvent y contribuer. Modulo les autres
+monômes, on a
+\begin{align*}
+  \mathrm{d}\Gamma^*_x \z{\mn} &\equiv (\mathrm{d}\Gamma^*_x)^{\delta_{\mn}}_{0}\cdot 1,
+  &&\text{car } [\delta_0]=-1,\ [2\delta_0]=-2<0 \text{ (172)},\\
+  \Gamma^*_x \z{\mn} &\equiv \mathbf 1_{\mn=0}\,\z{0},
+  &&\text{car } (\Gamma^*_x)^{\delta_{\mn}}_0=0 \text{ (108)},\ (\Gamma^*_x)^{\delta_{\mn}}_{\delta_0}=\mathbf 1_{\mn=0} \text{ (105)},\\
+  &&&\phantom{\text{car }}(\Gamma^*_x)^{\delta_{\mn}}_{2\delta_0}=0 \text{ (113)}.
+\end{align*}
+Le coefficient de $\z{0}^2$ est donc
+\[
+  (\mathrm{d}\Gamma^*_x)^{\gamma}_{\delta_3+2\delta_0}
+  =\sum_{j=1}^{3}(\mathrm{d}\Gamma^*_x)^{\delta_{\mn_j}}_{0}\prod_{i\neq j}\mathbf 1_{\mn_i=0}.
+\]
+
+Par disjonction sur le nombre d'indices $\mn_i$ non nuls :
+\[
+  (\mathrm{d}\Gamma^*_x)^{\gamma}_{\delta_3+2\delta_0}=
+  \begin{cases}
+    3\,(\mathrm{d}\Gamma^*_x)^{\delta_0}_{0} & \gamma=\delta_3+3\delta_0,\\[2pt]
+    (\mathrm{d}\Gamma^*_x)^{\delta_{\mn}}_{0} & \gamma=\delta_3+2\delta_0+\delta_{\mn},\ \mn\neq0,\\[2pt]
+    0 & \text{sinon (forme (57))}.
+  \end{cases}
+\]
+
+Si on calcule également $(S_{x+y})^\gamma_\beta$, on trouve que $(S_{x+y})^\gamma_\beta = (\dG_{x+y})^\gamma_\beta$.
+Donc les estimées (195) et (209) proviennent directement du cas de base traité dans la section précédente.
+On a $(\dG_x \Pim_x)_\beta (\cdot) = \sum_{\gamma} (\dG_x)_\beta^\gamma \Pim_{x\gamma} = 3\,(\mathrm{d}\Gamma^*_x)^{\delta_0}_{0} + \sum_{\abs{\mn}<2+s} \sigma \frac{1}{n!} \partial^\mn (\delta\Pi_0)(x) (\cdot-x)^\mn = 3 T_x^{2+s}(\delta \Pi_0)$
+On a alors 
+\[
+  F_\beta = \delta \Pi_0 - T_x^{2+s}(\delta \Pi_0) 
+\]
+Donc l'estimée (194) provient directement du cas de base, mais on aurait obtenu la même estimée par reconstruction.
+On obtient (192) par intégration.
+
+
+
+
+\begin{itemize}
+  \item \textbf{Tour 2.} $\delta\Pim_\beta=3\delta\Pi_0$, et (215) donne $r^{\alpha+2}$.
+  \item \textbf{Tour 3.} $\Pim_\beta=3\Pi_0$ donc le cas de base (141) donne $r^{\alpha}$ sans trou spectral... Puis (140) donne $r^{\alpha+2}$. Pour (216) et (142), On calcule $(\Gs)^{\gamma}_\beta$ comme on l'a fait pour $(\Gs)^{\gamma}_\beta$.
+\end{itemize}
+
+Cet indice est encore trop petit pour qu'on ait besoin de toute la machinerie de l'article.
+\subsection*{$\delta_3+\delta_0$, avec $F=6\Pi_0U_0$}
+
+\subsection*{$\delta_3$, avec $F=\Pim_{\delta_3+\delta_0}U_0$}
+
+\printbibliography
+\end{document}
