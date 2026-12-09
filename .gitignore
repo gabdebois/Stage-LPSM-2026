@@ -278,3 +278,5 @@ TSWLatexianTemp*
 *.for
 *.for.tmp
 
+.DS_Store
+Memoire/.DS_Store
