@@ -1,0 +1,82 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- PACKAGES---
+\usepackage[utf8]{inputenc}       % Encodage (standard)
+\usepackage[T1]{fontenc}          % Polices de sortie
+\usepackage[english]{babel}        
+\usepackage[backend=biber]{biblatex}
+\usepackage{lmodern}              % Police plus lisible
+\usepackage{microtype}            % Améliore l'apparence visuelle du texte
+\usepackage{amsmath, amssymb, amsthm, amsfonts} 
+\usepackage{mathtools}             % Extensions pour amsmath
+\usepackage{mathrsfs}              % Lettres calligraphiques (\mathscr{L})
+\usepackage{bm}                    % Symboles en gras (\bm{x})
+\usepackage{empheq}
+\usepackage{csquotes}
+\usepackage{comment}
+
+% --- CONFIGURATION DES THÉORÈMES ---
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- MISE EN PAGE ---
+\usepackage[margin=2.5cm]{geometry} % Marges
+\usepackage{hyperref}               % Liens cliquables (sommaire, citations)
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=red}
+
+% --- TES MACROS (Raccourcis) ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+
+\newcommand{\diff}{\mathrm{d}}     % Pour un joli 'd' de différentielle
+\newcommand{\dG}{\mathrm{d}\Gamma^*_x}
+\newcommand{\dGb}{\mathrm{d}\Gamma^*}
+\newcommand{\D}{\mathscr{D}}
+
+\newcommand{\G}{\Gamma^*}
+\newcommand{\mn}{\mathbf{n}}
+\newcommand{\mm}[1]{\mathbf{m}}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\z}[1]{\mathbf{z}_{#1}}
+
+\newcommand{\gdb}[1]{\begingroup\color{red}GDB:\ #1\endgroup}
+\newcommand{\lz}[1]{\begingroup\color{blue}LZ:\ #1\endgroup}
+
+
+% --- INFOS DU MÉMOIRE ---
+\title{Abstract Integration for multi-indices regularity structures}
+\author{Gabriel de Boisgrollier}
+\date{\today}
+
+\addbibresource{mabibliozotero.bib}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{theorem}
+    Let $(f_x^{\gamma})_{\gamma \neq \text{pp}}$ be a \guillemetleft modelled distribution \guillemetright\, in the sense that we look at the germ $F_x = \sum_{\gamma} f_x^{\gamma} \Pi^-_{x\gamma}$.
+    Under certain assumptions on $f$, we can prove that $F_x$ is a coherent germ, and we denote by $\mathcal{R}F$ its reconstruction.
+    For all $\mn < ?$, let $f_x^{\delta_\mn} \coloneq \frac 1 {\mn !} \partial^\mn \left( K*\mathcal{R}F - \sum_{\gamma \neq \text{pp}} f_x^{\gamma} \Pi_{x\gamma}\right)(x)$.
+    We can then define 
+    $$\mathcal{K}(F)_x \coloneq \sum_{\gamma} f_x^{\gamma} \Pi_{x\gamma} = \sum_{\gamma \neq \text{pp}} f_x^{\gamma} \Pi_{x\gamma} + \sum_{\mn} f_x^{\delta_\mn} (\cdot - x)^{\mn}.$$
+    We show that $\mathcal{K}(F)$ is a coherent germ, such that :
+    $$\mathcal{R}(\mathcal{K}(F)) = K* (\mathcal{R}F).$$
+\end{theorem}
+
+
+
+
+
+
+\end{document}
