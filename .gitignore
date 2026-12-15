@@ -11,7 +11,7 @@
 *.cb
 *.cb2
 .*.lb
-.DS_*
+*.DS_Store
 
 ## Intermediate documents:
 *.dvi
