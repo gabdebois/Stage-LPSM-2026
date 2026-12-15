@@ -1,0 +1,318 @@
+% !TEX encoding = UTF-8
+\documentclass[11pt,twoside]{article}
+%%%%\usepackage{textcomp}
+%%%%\usepackage[sb]{libertine}
+%%%%\usepackage[varqu,varl]{inconsolata}% sans serif typewriter
+%%%%\usepackage[libertine,bigdelims,vvarbb]{newtxmath} % bb from STIX
+%%%%\usepackage[cal=boondoxo]{mathalfa} % mathcal
+%%%%\useosf % osf for text, not math
+%%%%\usepackage[supstfm=libertinesups,%
+%%%%	supscaled=1.2,%
+%%%%	raised=-.13em]{superiors}
+%\usepackage[full]{textcomp}
+%\usepackage[osf]{newtxtext}
+%\usepackage{cabin}
+%%\usepackage[varqu,varl]{inconsolata}
+%\usepackage[cal=boondoxo]{mathalfa}
+%\usepackage{microtype}
+
+%commentaire de preuve
+
+%\usepackage[bigdelims,vvarbb]{newtxmath}
+
+\usepackage[full]{textcomp}
+\usepackage{times}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[cal=boondoxo]{mathalfa}
+\usepackage{microtype}
+
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+%\usepackage{mathabx}  % Screws up maths fonts. I've created \oasterisk "by hand"
+\usepackage[full]{textcomp}
+\usepackage[osf]{newtxtext}
+\usepackage[all]{xy}
+\usepackage[utf8]{inputenc} 
+\usepackage{comment}
+
+\usepackage{hyperref}
+\usepackage{breakurl}
+
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+
+
+\usepackage{wasysym}
+\usepackage{centernot}
+\usepackage{mathtools}
+
+ 
+
+
+\DeclareFontFamily{U}{mathx}{\hyphenchar\font45}
+\DeclareFontShape{U}{mathx}{m}{n}{
+      <5> <6> <7> <8> <9> <10>
+      <10.95> <12> <14.4> <17.28> <20.74> <24.88>
+      mathx10
+      }{}
+\DeclareSymbolFont{mathx}{U}{mathx}{m}{n}
+\DeclareMathSymbol{\bigtimes}{1}{mathx}{"91}
+%\def\bigtimes{\times}
+\def\oasterisk{\mathrel{\mathclap{\hspace{0.78em}*}\ocircle}}
+
+\def\s{\mathfrak{s}}
+\def\ii{\mathfrak{i}}
+\def\M{\mathfrak{M}}
+\def\emptyset{{\centernot\ocircle}}
+\def\mathqed{\eqno\hbox{\qed}}
+
+\def\martin#1{\comment[darkblue]{MH: #1}}
+\def\lorenzo#1{\comment[darkred]{LZ: #1}}
+\def\yvain#1{\comment[darkgreen]{YB: #1}}
+\definecolor{darkred}{rgb}{0.7,0.1,0.1}
+\definecolor{darkblue}{rgb}{0.1,0.1,0.8}
+\definecolor{darkgreen}{rgb}{0.1,0.7,0.1}
+\setlength{\marginparwidth}{3cm}
+
+\long\def\modif#1{\textcolor{darkred}{#1}}
+
+\def\restr{\mathord{\upharpoonright}}
+\def\reg{\mathord{\mathrm{reg}}}
+
+\providecommand{\figures}{false}
+\newenvironment{fig}[1]%
+{ \ifthenelse{\equal{\figures}{false}} {#1}{\[ {\rm Figure \ missing !} \]} }{}
+\def\id{\mathrm{id}}
+
+\def\Labo{\mathfrak{o}}
+
+\newcommand{\N}{{\mathbb N}}
+
+\newcommand{\cA}{{\mathcal A}}
+\newcommand{\cP}{{\mathcal P}}
+\newcommand{\cN}{{\mathcal N}}
+\newcommand{\cE}{{\mathcal E}}
+\newcommand{\cF}{{\mathcal F}}
+\newcommand{\cT}{{\mathcal T}}
+\newcommand{\cG}{{\mathcal G}}
+\newcommand{\cV}{{\mathcal V}}
+
+\newcommand{\cR}{{\mathcal R}}
+\def\Conj{\mathrm{Conj}}
+\def\CH{\mathcal{H}}
+\def\CI{\mathcal{I}}
+\def\CJ{\mathcal{J}}
+\def\CP{\mathcal{P}}
+\def\CW{\mathcal{W}}
+\def\CG{\mathcal{G}}
+\def\CJ{\mathcal{J}}
+\def\CA{\mathcal{A}}
+\def\CE{\mathcal{E}}
+\def\CC{\mathcal{C}}
+\def\CQ{\mathcal{Q}}
+\def\CB{\mathcal{B}}
+\def\CM{\mathcal{M}}
+\def\CT{\mathcal{T}}
+\def\RR{\mathfrak{R}}
+\def\TBig{\mathcal{T}_{0\llap{-}}}
+\def\K{\mathfrak{K}}
+
+\def\DeltaMg{\Delta^{\!M_g}}
+\def\Labe{\mathfrak{e}}
+\def\Labm{\mathfrak{m}}
+\def\Labn{\mathfrak{n}}
+\def\Labc{\mathfrak{c}}
+\def\Labhom{\mathfrak{t}}
+\def\Lab{\mathfrak{L}}
+\def\Adm{\mathfrak{A}}
+\def\Sub{\mathfrak{S}}
+\def\Adme{\mathfrak{E}}
+\def\PR{\mathcal{P}}
+\def\Admb{\hat{\mathfrak{A}}}
+\def\Deltahh{\underline\Delta}
+\def\Deltam{\Delta^{\!-}}
+\def\Deltamm{\Delta^{\!-}}
+\def\Deltah{\hat \Delta}
+\def\Deltaa{\bar \Delta}
+\def\Deltap{\Delta^{\!+}}
+\def\Deltapp{\Delta^{\!+}}
+\def\Deltac{\Delta^{\!\circ}}
+\def\DeltaRR{\Delta^{\!\mathrm{R}}}
+
+\def\${|\!|\!|}
+\def\DD{\mathscr{D}}
+\def\J{\mathscr{I}}
+\def\Co{\mathscr{C}}
+\def\DeltaB{\Delta^{\!M^{\circ}}}
+\def\DeltaM{\Delta^{\!M}}
+\def\DeltahM{\hat{\Delta}^{\!M}}
+\def\DeltaR{\Delta^{\!\circ}}
+\def\DeltaQ{\hat \Delta_{1}}
+\def\Setminus{\mathbin{\setminus\mkern-5.5mu\setminus}}
+\def\br{\penalty0}
+
+\newcommand{\mfu}{\mathfrak{u}}
+\newcommand{\mfU}{\mathfrak{U}}
+\newcommand{\mfB}{\mathfrak{b}}
+\newcommand{\mfF}{\mathfrak{F}}
+\newcommand{\mfI}{\mathfrak{I}}
+\newcommand{\mfT}{\mathfrak{T}}
+\newcommand{\mfn}{\mathfrak{n}}
+\newcommand{\mfo}{\mathfrak{o}}
+\newcommand{\mfe}{\mathfrak{e}}
+\newcommand{\mfN}{\mathfrak{N}}
+\newcommand{\mfL}{\mathfrak{L}}
+\newcommand{\mfd}{\mathfrak{d}}
+\newcommand{\mfa}{\mathfrak{a}}
+\newcommand{\mfc}{\mathfrak{c}}
+\newcommand{\mfA}{\mathfrak{A}}
+\newcommand{\mfC}{\mathfrak{C}}
+\newcommand{\mfR}{\mathfrak{R}}
+\newcommand{\mfr}{\mathfrak{r}}
+\newcommand{\mft}{\mathfrak{t}}
+\newcommand{\mfm}{\mathfrak{m}}
+\newcommand{\mfM}{\mathfrak{M}}
+\newcommand{\mfS}{\mathfrak{S}}
+\newcommand{\mfp}{\mathfrak{p}}
+\newcommand{\mfMO}{\mathfrak{MO}}
+\newcommand{\mfJ}{\mathfrak{J}}
+\newcommand{\mfl}{\mathfrak{l}}
+\newcommand{\mfh}{\mathfrak{h}}
+\newcommand{\mfq}{\mathfrak{q}}
+\newcommand{\mfb}{\mathfrak{b}}
+\newcommand{\mff}{\mathfrak{f}}
+\newcommand{\mfD}{\mathfrak{D}}
+\newcommand{\mfG}{\mathfrak{G}}
+\newcommand{\mfg}{\mathfrak{g}}
+
+
+
+\def\scal#1{{\langle#1\rangle}}
+\def\sscal#1{{\langle\mkern-4.5mu\langle#1\rangle\mkern-4.5mu\rangle}}
+\def\Treez{\mathfrak{T}_0}
+\def\Trees{\mathfrak{T}}
+\def\Primitive{\mathfrak{P}}
+\def\Shapes{\mathfrak{S}}
+\def\Shapesm{\hat{\mathfrak{S}}}
+\def\Shapesh{\underline{\mathfrak{S}}}
+\def\Treesm{\Trees_-}
+\def\Forestz{\mathfrak{F}_0}
+\def\Forests{\mathfrak{F}}
+\def\Units{\mathfrak{U}}
+\def\Forestv{\scal{\mathfrak{F}}}
+\def\Trvz{\scal{\Treez}}
+\def\Trv{\scal{\Trees}}
+\def\Traz{\mathfrak{F}_0}%{\sscal{\Trees}}
+\def\Tra{\mathfrak{F}}%{\sscal{\Trees}}
+\def\Tram{\scal{\Forests_-}}
+\def\Trap{\scal{\Trees_+}}
+\def\Trvm{\scal{\Treesm}}
+\def\CS{\mathcal{S}}
+\def\CR{\mathcal{R}}
+\def\CF{\mathcal{F}}
+
+\def\Vec{\mathop{\mathrm{Vec}}}
+\def\Set{\mathop{\mathrm{Set}}}
+
+\def\Shapesa{\bar{\mathfrak{S}}}
+\def\Treesa{\bar{\mathfrak{T}}}
+\def\Adma{\bar{\mathfrak{A}}}
+
+\newcommand{\ubar}[1]{\mkern3mu\underline{\mkern-3mu #1\mkern-3mu}\mkern3mu}
+\def\Admh{\raisebox{1pt}{\rlap{$\ubar{\phantom{\mathfrak{A}}}$}}\mathfrak{A}}
+
+\def\hPeps{\rlap{$\hat{\phantom{\PPi}}$}\PPi^{(\eps)}}
+\def\hPPi{\rlap{$\hat{\phantom{\PPi}}$}\PPi}
+
+
+\def\JS{\mathfrak{J}}
+\newenvironment{DIFnomarkup}{}{} % see man latexdiff
+\long\def\XXX#1{\begin{DIFnomarkup}\textcolor{green}{\slshape #1}\end{DIFnomarkup}} 
+
+
+\newcommand{\I}{{\mathcal I}}
+\newcommand{\gep}{\varepsilon}
+%\newtheorem{theorem}{Theorem}[section]
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{corollary}[theorem]{Corollary}
+
+%\theoremstyle{definition}
+%\newtheorem{definition}[theorem]{Definition}
+ 
+
+\newfont{\indic}{bbmss12}
+
+\def\un#1{\hbox{{\indic 1}$_{#1}$}}
+\def\ex{\mathrm{ex}}
+\def\Symb{\mathrm{Symb}}
+\def\Ex{\mathrm{Ex}}
+\def\PPi{\boldsymbol{\Pi}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+%              Some tikz code to draw nice trees
+%
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\def\edge{\tikz[baseline=0,scale=0.25]{\draw[white] (-0.4,0) -- (0.4,0); \draw[thick] (0,0) node[not] {} -- (0,1) node[not] {};}}
+
+
+\colorlet{symbols}{blue!90!black}
+\colorlet{testcolor}{green!60!black}
+\colorlet{connection}{red!30!black}
+\def\symbol#1{\textcolor{symbols}{#1}}
+\def\symbol#1{\textcolor{symbols}{#1}}
+
+
+
+
+\begin{document}
+
+
+
+ 
+We also define
+\[
+\left\{   \begin{aligned}
+   & \Gamma_{xy} X_i = X_i + (x_i-y_i), \qquad \Gamma_{xy} \Xi = \Xi, \qquad
+   \Gamma_{xy} (\tau \bar{\tau}) = ( \Gamma_{xy} \tau)  ( \Gamma_{xy} \bar{\tau}), \\
+   & \Gamma_{xy} \CI_k(\tau) 
+   = \CI_k(\Gamma_{xy} \tau) - \sum_{\ell \in \N^{d+1}} \frac{(X+x-y)^{\ell}}{\ell!}  f_{y}(\mathcal{J}_{k+\ell}(\tau)) +\sum_{\ell \in \N^{d+1}} \frac{X^\ell}{\ell!}
+  f_{x}(\mathcal{J}_{k+\ell}(\Gamma_{xy} \tau ))
+   \end{aligned} \right.
+\]
+where $ f_{x}$  is defined by 
+\[
+\left\{ \begin{aligned}
+  & f_{x}(X_i) = x_i, \qquad  f_{x}(\tau \bar{\tau}) = f_{x}(\tau) f_{x}(\bar{\tau}),
+\\  & f_{x}({\mathcal J}_{k}(\tau))  =  \un{(|{\mathcal I}_{k}(\tau)|_{\s}>0)}
+  \int  D^{k} K_{\Labhom}(x-z) (\Pi_{x}\tau)(z) dz.
+  \end{aligned} \right.
+\]
+
+Moreover, another equivalent recursive definition is:
+\[
+\left\{   \begin{aligned}
+   & \Gamma_{xy} X_i = X_i + (x_i-y_i), \qquad \Gamma_{xy} \Xi = \Xi, \qquad
+   \Gamma_{xy} (\tau \bar{\tau}) = ( \Gamma_{xy} \tau)  ( \Gamma_{xy} \bar{\tau}) \\
+   & \Gamma_{xy} \CI_k(\tau) 
+   = \CI_k(\Gamma_{xy} \tau) - \sum_{|\ell|_{\s}<| \CI_k(\tau) |_{\s} } (\Pi_{x}  \CI_{k+\ell}( \Gamma_{xy} \tau))(y) \frac{(X+x-y)^{\ell}}{\ell !} .
+   \end{aligned} \right.
+\]
+
+Let us recall that
+\[
+\Pi_x(\CI_k\tau)(y) =  \int  D^{k} K_{\Labhom}(y-z) (\Pi_{x}\tau)(z) dz - \sum_{|\ell|_\s<|\CI_k\tau|} \frac{(y-x)^\ell}{\ell!} \, f_x(\CJ_{k+\ell}(\tau)).
+\]
+
+
+
+\end{document}
+ 
+ 
