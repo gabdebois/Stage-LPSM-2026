@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{pifont}
+\newcommand{\vx}[1]{\langle #1\rangle}
+\newcommand{\Pp}{\Psi}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\ok}{\ding{51}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\tikzset{
+ cub/.style={circle,fill=black,inner sep=1.5pt},
+ noi/.style={circle,draw,fill=white,inner sep=1.2pt},
+ dec/.style={rectangle,draw,fill=white,inner sep=1.3pt,font=\tiny},
+ rt/.style={circle,fill=gray!55,inner sep=1.8pt},
+}
+\newcommand{\cN}{child{node[noi]{}}}
+\newcommand{\cP}[1]{child{node[dec]{#1} edge from parent[dashed]}}
+\newcommand{\T}[1]{\raisebox{0pt}[15mm][1mm]{\begin{tikzpicture}[baseline=0pt,grow=up,level distance=5.5mm,
+  level 1/.style={sibling distance=8mm},level 2/.style={sibling distance=5mm},level 3/.style={sibling distance=4mm}]#1\end{tikzpicture}}}
+
+
+\newcommand{\gdb}[1]{\begingroup\color{red}GDB:\ #1\endgroup}
+\newcommand{\lz}[1]{\begingroup\color{blue}LZ:\ #1\endgroup}
+
+
+
+\title{De l'arbre au multi-indice pour $\Phi^4$ }
+\author{}\date{}
+\begin{document}
+\maketitle
+
+
+\section{Les objets : arbres, emplacements, notation $\vx{\cdot,\cdot,\cdot}$}
+
+On résout $Lu=\lambda u^3+\xi$ par une série. Chaque fois que le terme $\lambda u^3$ intervient, on le lit comme un produit \emph{de trois facteurs} $u\cdot u\cdot u$, chacun de ces $u$ étant lui-même développé. Un arbre garde la trace de ce développement : \textbf{un sommet cubique = une occurrence de $\lambda u^3$}, et ses \textbf{trois emplacements} = les trois facteurs $u$.
+
+\paragraph{Ce qui peut remplir un emplacement.}
+\begin{enumerate}
+\item un \emph{bruit} $\Psi=I(\Xi)$ : le facteur $u$ a été remplacé par sa partie la plus singulière $I(\xi)$ ;
+\item un \emph{sous-arbre planté} $I\vx{\dots}$ : le facteur $u$ a été remplacé par la solution d'un autre terme $\lambda u^3$, intégrée par $I$ ;
+\item une \emph{feuille décorée} $\varphi_\mathbf{n}$ qui représente le coefficient de Taylor $X^\mathbf{n}$ du facteur $u$. 
+\end{enumerate}
+
+
+\paragraph{Conventions de dessin.} La racine est en bas.
+\begin{center}
+\begin{tikzpicture}[baseline=0pt,x=1cm,y=1cm,font=\small]
+ \node[cub] at (0,0){}; \node[right] at (0.3,0){sommet cubique (a trois traits vers le haut)};
+ \node[noi] at (0,-0.6){}; \node[right] at (0.3,-0.6){bruit $\Xi$ ; le trait qui y mène est un $I$};
+ \node[dec] at (0,-1.2){$n$}; \node[right] at (0.3,-1.2){feuille $\varphi_n$ ; trait \emph{pointill\'e} (pas d'intégration)};
+ \node[rt] at (0,-1.8){}; \node[right] at (0.3,-1.8){point d'accroche d'un arbre planté $I\vx{\cdots}$};
+\end{tikzpicture}
+\end{center}
+Traits pleins = arêtes $I$ ; pointillés = emplacements remplis par une feuille décorée. Règle de lecture : \textbf{chaque sommet cubique a exactement trois traits qui montent}.
+Exemple d'un arbre et sa version plantée :
+\begin{center}
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]}};}$
+\qquad\qquad
+$\T{\node[rt]{} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]}}};}$
+\end{center}
+Le cas $\beta=0$ est à part : $\Pi^-_0=\Xi$ est une feuille de bruit isolée, et $\Pi_0=\Psi$ est un trait plein vers cette feuille.
+
+\section{La règle $\tau\mapsto\beta$}
+
+\begin{enumerate}
+\item $\beta(3)=V$ est le nombre de sommets cubiques
+\item $\beta(n)=$ est le nombre de feuilles $\varphi_n$.
+\end{enumerate}
+
+\begin{remark}
+il y a toujours $[\beta]+1$ feuilles de bruit, où $[\beta]=2\beta(3)-\sum_n\beta(n)$.
+Il y en a $3\beta(3)$, dont $\beta(3)-1$ sont des traits vers un autre sommet cubique (tout sommet sauf la racine a un parent), $\sum_n\beta(n)$ portent une feuille, les feuilles restantes sont des feuilles de bruit : $3\beta(3)-(\beta(3)-1)-\sum_n\beta(n)=[\beta]+1$.
+\end{remark} 
+
+
+\subsection*{Exemple}
+\begin{center}
+\begin{tikzpicture}[grow=up,level distance=11mm,level 1/.style={sibling distance=18mm},level 2/.style={sibling distance=16mm},font=\small]
+ \node[cub,label=left:{$v_1$}]{} child{node[noi]{}} child{node[noi]{}}
+   child{node[cub,label=right:{$v_2$}]{} child{node[noi]{}} child{node[dec]{$0$} edge from parent[dashed]} child{node[dec]{$0$} edge from parent[dashed]}};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item Sommets cubiques : $v_1$ (la racine) et $v_2$. Donc $\beta(3)=2$.
+\item Feuilles décorées : deux $\varphi_0$, toutes deux dans $v_2$. Donc $\beta(0)=2$.
+\item Contrôle : $[\beta]=2\cdot2-2=2$, donc $3$ bruits, ce qui est cohérent avec l'arbre.
+\item Résultat : $\beta=2\delta_3+2\delta_0$, c'est-à-dire le monôme $z_3^2z_0^2$.
+\end{itemize}
+
+\subsection*{Le coefficient devant l'arbre}
+Dans le développement $\sum_\beta\Pi_\beta z^\beta$, l'arbre $\tau$ apparaît avec le coefficient
+\[
+c(\tau)=\prod_{v}\frac{3!}{\prod_j m_j(v)!}\;=\;\frac{6^V}{|\Aut(\tau)|},
+\]
+où $m_j(v)$ est le nombre d'enfants de $v$ identiques entre eux. Interprétation : le terme $\lambda(\sum\Pi_\beta z^\beta)^3$ distingue l'ordre des trois facteurs ; $3!/\prod m_j!$ est le nombre d'ordres distincts des enfants de $v$. Pour l'exemple : $v_1$ a deux enfants identiques ($\Pp,\Pp$) et un troisième différent, donc $3!/2!=3$ ; $v_2$ a deux $\varphi_0$ identiques et un $\Pp$, donc $3$. Donc $c(\tau)=9$.
+
+
+\section{L'inverse : tous les arbres d'un multi-indice donné}
+
+Pour énumérer la fibre de $\beta$ :
+\begin{enumerate}
+\item Prendre $V=\beta(3)$ sommets cubiques, soit $3V$ emplacements.
+\item Choisir la forme de l'arbre : relier les $V$ sommets en un arbre enraciné (cela consomme $V-1$ emplacements).
+\item Placer les $\sum\beta(n)$ feuilles décorées dans les emplacements restants, avec leurs types $n$.
+\item Remplir tous les emplacements encore vides avec du bruit ; il y en a $[\beta]+1$.
+\end{enumerate}
+\textbf{Exemple, $\beta=2\delta_3+\delta_0$.} Deux sommets, une feuille $\varphi_0$, quatre bruits. Il y a $V-1=1$ trait entre sommets, donc $5$ emplacements libres pour $\varphi_0$. Par symétrie, seul compte le choix du sommet qui porte $\varphi_0$ :
+\begin{center}
+\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]}};}\hspace{1.2cm}
+\T{\node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}}};}
+\end{center}
+\[
+\text{gauche : } c=\tfrac{3!}{2!}\cdot\tfrac{3!}{2!}=9,\qquad \text{droite : } c=3!\cdot1=6.
+\]
+
+\section{Les arbres du développement de Hairer}
+
+L'homogénéité est $|\beta|=\alpha+2\beta(3)(1+\alpha)+\sum_n\beta(n)(|n|-\alpha)$ (où $|n|=2n_0+n_1+\dots+n_d$, $|0|=\alpha$ pour $\beta=0$) (pour $\Phi^4_3$, $\alpha=-\frac12-\kappa$). Les coefficients devant les termes de Hairer sont les $c(\tau)$ ; ils coïncident avec ceux de Hairer au signe près, car $z_3=\lambda=-1$ dans son équation.
+
+\subsection*{$\Pi$ (arbres plantés)}
+\renewcommand{\arraystretch}{1.1}
+\begin{center}
+\begin{tabular}{@{}c c c l@{}}
+\toprule
+arbre & $\beta$ & $|\beta|$ & terme de Hairer\\
+\midrule
+$\T{\node[rt]{} child{node[noi]{}};}$ & $0$ & $\alpha$ & $\Psi$\\
+$\T{\node[dec]{$0$};}$ & $\delta_0$ & $0$ & $\varphi\mathbf1$\\
+$\T{\node[rt]{} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}}};}$ & $\delta_3$ & $2+3\alpha$ & $I(\Psi^3)$\\
+$\T{\node[rt]{} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]}};}$ & $\delta_3+\delta_0$ & $2+2\alpha$ & $3\varphi I(\Psi^2)$\\
+$\T{\node[dec]{$e_i$};}$ & $\delta_{e_i}$ & $1$ & $\langle\nabla\varphi,X\rangle$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ici chaque arbre correspond à un seul $\beta$ (pas de regroupement).
+
+\subsection*{$\Pi^-$ pour $|\beta|\le2$ (lorsque $\alpha=-\frac12-\kappa$)}
+\begin{center}
+\begin{tabular}{@{}c c c l@{}}
+\toprule
+arbre(s) & $\beta$ & $|\beta|$ & terme de Hairer\\
+\midrule
+$\T{\node[noi]{};}$ & $0$ & $\alpha$ & $\Xi$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}};}$ & $\delta_3$ & $2+3\alpha$ & $\Psi^3$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]};}$ & $\delta_3+\delta_0$ & $2+2\alpha$ & $3\varphi\Psi^2$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{$e_i$} edge from parent[dashed]};}$ & $\delta_3+\delta_{e_i}$ & $3+2\alpha$ & $3\langle\nabla\varphi,X\rangle\Psi^2$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]};}$ & $\delta_3+2\delta_0$ & $2+\alpha$ & $3\varphi^2\Psi$\\
+$\T{\node[cub]{} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]};}$ & $\delta_3+3\delta_0$ & $2$ & $\varphi^3$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}}};}$ & $2\delta_3$ & $4+5\alpha$ & $3\Psi^2I(\Psi^3)$\\
+\raisebox{0pt}[15mm][1mm]{$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]}};}\ \T{\node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}}};}$} & $2\delta_3+\delta_0$ & $4+4\alpha$ & $9\varphi\Psi^2I(\Psi^2)+6\varphi\Psi I(\Psi^3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le seul regroupement est la dernière ligne.
+\end{document}
