@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{pifont}
+\newcommand{\vx}[1]{\langle #1\rangle}
+\newcommand{\Pp}{\Psi}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\ok}{\ding{51}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\tikzset{
+ cub/.style={circle,fill=black,inner sep=1.5pt},
+ noi/.style={circle,draw,fill=white,inner sep=1.2pt},
+ dec/.style={rectangle,draw,fill=white,inner sep=1.3pt,font=\tiny},
+ rt/.style={circle,fill=gray!55,inner sep=1.8pt},
+}
+\newcommand{\cN}{child{node[noi]{}}}
+\newcommand{\cP}[1]{child{node[dec]{#1} edge from parent[dashed]}}
+\newcommand{\T}[1]{\raisebox{0pt}[15mm][1mm]{\begin{tikzpicture}[baseline=0pt,grow=up,level distance=5.5mm,
+  level 1/.style={sibling distance=8mm},level 2/.style={sibling distance=5mm},level 3/.style={sibling distance=4mm}]#1\end{tikzpicture}}}
+
+
+\newcommand{\gdb}[1]{\begingroup\color{red}GDB:\ #1\endgroup}
+\newcommand{\lz}[1]{\begingroup\color{blue}LZ:\ #1\endgroup}
+
+
+
+\title{From trees to multi-indices for $\Phi^4$ }
+\author{}\date{}
+\begin{document}
+\maketitle
+
+
+\section{The objects: trees, slots, notation $\vx{\cdot,\cdot,\cdot}$}
+
+We solve $Lu=\lambda u^3+\xi$ by a series expansion. Each time the term $\lambda u^3$ appears, we read it as a product \emph{of three factors} $u\cdot u\cdot u$, each of these $u$ being itself expanded. A tree keeps track of this expansion: \textbf{a cubic vertex = one occurrence of $\lambda u^3$}, and its \textbf{three slots} = the three factors $u$.
+
+\paragraph{What can fill a slot.}
+\begin{enumerate}
+\item a \emph{noise} $\Psi=I(\Xi)$: the factor $u$ has been replaced by its most singular part $I(\xi)$;
+\item a \emph{planted subtree} $I\vx{\dots}$: the factor $u$ has been replaced by the solution of another term $\lambda u^3$, integrated by $I$;
+\item a \emph{decorated leaf} $\varphi_\mathbf{n}$, which represents the Taylor coefficient $X^\mathbf{n}$ of the factor $u$.
+\end{enumerate}
+
+
+\paragraph{Drawing conventions.} The root is at the bottom.
+\begin{center}
+\begin{tikzpicture}[baseline=0pt,x=1cm,y=1cm,font=\small]
+ \node[cub] at (0,0){}; \node[right] at (0.3,0){cubic vertex (with three edges going up)};
+ \node[noi] at (0,-0.6){}; \node[right] at (0.3,-0.6){noise $\Xi$; the edge leading to it is an $I$};
+ \node[dec] at (0,-1.2){$n$}; \node[right] at (0.3,-1.2){leaf $\varphi_n$; \emph{dashed} edge (no integration)};
+ \node[rt] at (0,-1.8){}; \node[right] at (0.3,-1.8){attachment point of a planted tree $I\vx{\cdots}$};
+\end{tikzpicture}
+\end{center}
+Solid edges = $I$ edges; dashed edges = slots filled by a decorated leaf. Reading rule: \textbf{every cubic vertex has exactly three edges going up}.
+Example of a tree and its planted version:
+\begin{center}
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]}};}$
+\qquad\qquad
+$\T{\node[rt]{} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]}}};}$
+\end{center}
+The case $\beta=0$ is special: $\Pi^-_0=\Xi$ is an isolated noise leaf, and $\Pi_0=\Psi$ is a solid edge leading to this leaf.
+
+\section{The rule $\tau\mapsto\beta$}
+
+\begin{enumerate}
+\item $\beta(3)=V$ is the number of cubic vertices;
+\item $\beta(n)$ is the number of leaves $\varphi_n$.
+\end{enumerate}
+
+\begin{remark}
+There are always $[\beta]+1$ noise leaves, where $[\beta]=2\beta(3)-\sum_n\beta(n)$.
+There are $3\beta(3)$ slots, of which $\beta(3)-1$ are edges to another cubic vertex (every vertex except the root has a parent) and $\sum_n\beta(n)$ carry a decorated leaf; the remaining slots are noise leaves: $3\beta(3)-(\beta(3)-1)-\sum_n\beta(n)=[\beta]+1$.
+\end{remark}
+
+
+\subsection*{Example}
+\begin{center}
+\begin{tikzpicture}[grow=up,level distance=11mm,level 1/.style={sibling distance=18mm},level 2/.style={sibling distance=16mm},font=\small]
+ \node[cub,label=left:{$v_1$}]{} child{node[noi]{}} child{node[noi]{}}
+   child{node[cub,label=right:{$v_2$}]{} child{node[noi]{}} child{node[dec]{$0$} edge from parent[dashed]} child{node[dec]{$0$} edge from parent[dashed]}};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item Cubic vertices: $v_1$ (the root) and $v_2$. Hence $\beta(3)=2$.
+\item Decorated leaves: two $\varphi_0$, both attached to $v_2$. Hence $\beta(0)=2$.
+\item Check: $[\beta]=2\cdot2-2=2$, hence $3$ noises, which is consistent with the tree.
+\item Result: $\beta=2\delta_3+2\delta_0$, i.e.\ the monomial $z_3^2z_0^2$.
+\end{itemize}
+
+\subsection*{The coefficient in front of the tree}
+In the expansion $\sum_\beta\Pi_\beta z^\beta$, the tree $\tau$ appears with the coefficient
+\[
+c(\tau)=\prod_{v}\frac{3!}{\prod_j m_j(v)!}\;=\;\frac{6^V}{|\Aut(\tau)|},
+\]
+where $m_j(v)$ is the number of mutually identical children of $v$. Interpretation: the term $\lambda(\sum\Pi_\beta z^\beta)^3$ distinguishes the order of the three factors; $3!/\prod m_j!$ is the number of distinct orderings of the children of $v$. For the example: $v_1$ has two identical children ($\Pp,\Pp$) and a third, different one, hence $3!/2!=3$; $v_2$ has two identical $\varphi_0$ and one $\Pp$, hence $3$. Therefore $c(\tau)=9$.
+
+
+\section{The inverse: all trees of a given multi-index}
+
+To enumerate the fibre of $\beta$:
+\begin{enumerate}
+\item Take $V=\beta(3)$ cubic vertices, i.e.\ $3V$ slots.
+\item Choose the shape of the tree: connect the $V$ vertices into a rooted tree (this uses up $V-1$ slots).
+\item Place the $\sum\beta(n)$ decorated leaves in the remaining slots, with their types $n$.
+\item Fill all the slots that are still empty with noise; there are $[\beta]+1$ of them.
+\end{enumerate}
+\textbf{Example, $\beta=2\delta_3+\delta_0$.} Two vertices, one leaf $\varphi_0$, four noises. There is $V-1=1$ edge between vertices, hence $5$ free slots for $\varphi_0$. By symmetry, only the choice of the vertex carrying $\varphi_0$ matters:
+\begin{center}
+\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]}};}\hspace{1.2cm}
+\T{\node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}}};}
+\end{center}
+\[
+\text{left: } c=\tfrac{3!}{2!}\cdot\tfrac{3!}{2!}=9,\qquad \text{right: } c=3!\cdot1=6.
+\]
+
+\section{The trees of Hairer's expansion}
+
+The homogeneity is $|\beta|=\alpha+2\beta(3)(1+\alpha)+\sum_n\beta(n)(|n|-\alpha)$ (where $|n|=2n_0+n_1+\dots+n_d$, and $|0|=\alpha$ for $\beta=0$) (for $\Phi^4_3$, $\alpha=-\frac12-\kappa$). The coefficients in front of Hairer's terms are the $c(\tau)$; they coincide with Hairer's up to sign, since $z_3=\lambda=-1$ in his equation.
+
+\subsection*{$\Pi$ (planted trees)}
+\renewcommand{\arraystretch}{1.1}
+\begin{center}
+\begin{tabular}{@{}c c c l@{}}
+\toprule
+tree & $\beta$ & $|\beta|$ & Hairer's term\\
+\midrule
+$\T{\node[rt]{} child{node[noi]{}};}$ & $0$ & $\alpha$ & $\Psi$\\
+$\T{\node[dec]{$0$};}$ & $\delta_0$ & $0$ & $\varphi\mathbf1$\\
+$\T{\node[rt]{} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}}};}$ & $\delta_3$ & $2+3\alpha$ & $I(\Psi^3)$\\
+$\T{\node[rt]{} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]}};}$ & $\delta_3+\delta_0$ & $2+2\alpha$ & $3\varphi I(\Psi^2)$\\
+$\T{\node[dec]{$e_i$};}$ & $\delta_{e_i}$ & $1$ & $\langle\nabla\varphi,X\rangle$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here each tree corresponds to a single $\beta$ (no grouping).
+
+\subsection*{$\Pi^-$ for $|\beta|\le2$ (when $\alpha=-\frac12-\kappa$)}
+\begin{center}
+\begin{tabular}{@{}c c c l@{}}
+\toprule
+tree(s) & $\beta$ & $|\beta|$ & Hairer's term\\
+\midrule
+$\T{\node[noi]{};}$ & $0$ & $\alpha$ & $\Xi$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}};}$ & $\delta_3$ & $2+3\alpha$ & $\Psi^3$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]};}$ & $\delta_3+\delta_0$ & $2+2\alpha$ & $3\varphi\Psi^2$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{$e_i$} edge from parent[dashed]};}$ & $\delta_3+\delta_{e_i}$ & $3+2\alpha$ & $3\langle\nabla\varphi,X\rangle\Psi^2$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]};}$ & $\delta_3+2\delta_0$ & $2+\alpha$ & $3\varphi^2\Psi$\\
+$\T{\node[cub]{} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]} child{node[dec]{0} edge from parent[dashed]};}$ & $\delta_3+3\delta_0$ & $2$ & $\varphi^3$\\
+$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}}};}$ & $2\delta_3$ & $4+5\alpha$ & $3\Psi^2I(\Psi^3)$\\
+\raisebox{0pt}[15mm][1mm]{$\T{\node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]}};}\ \T{\node[cub]{} child{node[noi]{}} child{node[dec]{0} edge from parent[dashed]} child{node[cub]{} child{node[noi]{}} child{node[noi]{}} child{node[noi]{}}};}$} & $2\delta_3+\delta_0$ & $4+4\alpha$ & $9\varphi\Psi^2I(\Psi^2)+6\varphi\Psi I(\Psi^3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The only grouping is in the last row.
+\end{document}
